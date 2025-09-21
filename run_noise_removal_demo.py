@@ -163,6 +163,18 @@ def run_demo() -> None:
     for step_name, projected in projections_to_original:
         print(f"  {step_name}: {projected if projected else '[]'}")
 
+    # Test projection of sample indices and fragments from the final signal back to ecg_orig.
+    test_indexes = np.array([1, 5, 66])
+    test_fragments = [(2, 6), (50, 1500), (3500, 3600)]
+
+    print()
+    print("Test projections from ecg_no_motions back to ecg_orig:")
+    projected_samples = project_samples_back(cumulative_map, test_indexes)
+    print("  Sample indices:", test_indexes.tolist(), "->", projected_samples)
+
+    projected_fragments = cumulative_map.project_intervals_output_to_input(test_fragments)
+    print("  Fragments:", format_spans(test_fragments), "->", format_spans(projected_fragments))
+
 
 if __name__ == "__main__":
     run_demo()
